@@ -1,0 +1,9 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+httpx[socks]==0.28.1
+pypdf==6.21.4
+beautifulsoup4==4.15.0
+fastembed==0.10.0
+faiss-cpu==1.16.1
+numpy==2.3.5
+llama-cpp-python==0.3.38

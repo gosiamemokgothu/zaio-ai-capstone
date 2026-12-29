@@ -1,0 +1,14 @@
+test_abstention (test_app.Tests.test_abstention) ... ok
+test_clean (test_app.Tests.test_clean) ... ok
+test_endpoint (test_app.Tests.test_endpoint) ... ok
+test_invalid_input (test_app.Tests.test_invalid_input) ... ok
+test_metadata (test_app.Tests.test_metadata) ... ok
+test_missing_source (test_app.Tests.test_missing_source) ... ok
+test_overlap (test_app.Tests.test_overlap) ... ok
+test_scope (test_app.Tests.test_scope) ... ok
+test_workflow_mapping (test_app.Tests.test_workflow_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.108s
+
+OK

@@ -1,0 +1,66 @@
+{
+  "name": "ZAIO student questions",
+  "nodes": [
+    {
+      "name": "Receive question",
+      "id": "b405f80d-4ccf-4b6a-a878-6df9c65d8e7b",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "zaio-ask",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "webhookId": "e15434da-cf59-4855-825a-84a514531cc4"
+    },
+    {
+      "name": "Ask ZAIO",
+      "id": "0970d969-5d08-42e6-9256-d87db6f1ff06",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/ask",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "question",
+              "value": "={{ $json.body.question }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive question": {
+      "main": [
+        [
+          {
+            "node": "Ask ZAIO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
